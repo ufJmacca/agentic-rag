@@ -1,0 +1,481 @@
+{
+  "companies": [
+    {
+      "company_id": "nvda",
+      "company_name": "NVIDIA Corporation",
+      "ticker": "NVDA",
+      "aliases": ["nvidia", "nvda"]
+    },
+    {
+      "company_id": "amzn",
+      "company_name": "Amazon.com, Inc.",
+      "ticker": "AMZN",
+      "aliases": ["amazon", "amazon.com", "amzn"]
+    },
+    {
+      "company_id": "orcl",
+      "company_name": "Oracle Corporation",
+      "ticker": "ORCL",
+      "aliases": ["oracle", "orcl"]
+    },
+    {
+      "company_id": "tsla",
+      "company_name": "Tesla, Inc.",
+      "ticker": "TSLA",
+      "aliases": ["tesla", "tsla"]
+    },
+    {
+      "company_id": "dal",
+      "company_name": "Delta Air Lines, Inc.",
+      "ticker": "DAL",
+      "aliases": ["delta", "delta air lines", "dal"]
+    },
+    {
+      "company_id": "dla",
+      "company_name": "Delta Apparel, Inc.",
+      "ticker": "DLA",
+      "aliases": ["delta", "delta apparel", "dla"]
+    }
+  ],
+  "fiscal_periods": [
+    {
+      "company_id": "nvda",
+      "label": "Q1 FY2024",
+      "fiscal_year": 2024,
+      "fiscal_quarter": "Q1",
+      "period_end": "2024-04-28"
+    },
+    {
+      "company_id": "nvda",
+      "label": "Q2 FY2024",
+      "fiscal_year": 2024,
+      "fiscal_quarter": "Q2",
+      "period_end": "2024-07-28"
+    },
+    {
+      "company_id": "nvda",
+      "label": "Q3 FY2024",
+      "fiscal_year": 2024,
+      "fiscal_quarter": "Q3",
+      "period_end": "2024-10-27"
+    },
+    {
+      "company_id": "nvda",
+      "label": "Q4 FY2024",
+      "fiscal_year": 2024,
+      "fiscal_quarter": "Q4",
+      "period_end": "2025-01-26"
+    },
+    {
+      "company_id": "nvda",
+      "label": "Q1 FY2025",
+      "fiscal_year": 2025,
+      "fiscal_quarter": "Q1",
+      "period_end": "2025-04-27"
+    },
+    {
+      "company_id": "nvda",
+      "label": "Q2 FY2025",
+      "fiscal_year": 2025,
+      "fiscal_quarter": "Q2",
+      "period_end": "2025-07-27"
+    },
+    {
+      "company_id": "nvda",
+      "label": "Q3 FY2025",
+      "fiscal_year": 2025,
+      "fiscal_quarter": "Q3",
+      "period_end": "2025-10-26"
+    },
+    {
+      "company_id": "nvda",
+      "label": "Q4 FY2025",
+      "fiscal_year": 2025,
+      "fiscal_quarter": "Q4",
+      "period_end": "2026-01-25"
+    }
+  ],
+  "queries": [
+    {
+      "query_id": "nvda_gross_margin_last_eight_quarters",
+      "sql": "SELECT company_id, company_name, ticker, fiscal_period, statement_basis, metric_name, value, unit, scale, is_derived FROM finance_facts WHERE company_id = 'nvda' AND metric_name = 'gross_margin_pct' ORDER BY fiscal_period DESC LIMIT 8",
+      "columns": [
+        "company_id",
+        "company_name",
+        "ticker",
+        "fiscal_period",
+        "statement_basis",
+        "metric_name",
+        "value",
+        "unit",
+        "scale",
+        "is_derived"
+      ],
+      "metric_name": "gross_margin_pct",
+      "statement_basis": "income_statement",
+      "units": {
+        "value": "percent"
+      },
+      "rows": [
+        {
+          "company_id": "nvda",
+          "company_name": "NVIDIA Corporation",
+          "ticker": "NVDA",
+          "fiscal_period": "Q4 FY2025",
+          "statement_basis": "income_statement",
+          "metric_name": "gross_margin_pct",
+          "value": 78.4,
+          "unit": "percent",
+          "scale": "percentage_points",
+          "is_derived": false
+        },
+        {
+          "company_id": "nvda",
+          "company_name": "NVIDIA Corporation",
+          "ticker": "NVDA",
+          "fiscal_period": "Q3 FY2025",
+          "statement_basis": "income_statement",
+          "metric_name": "gross_margin_pct",
+          "value": 77.9,
+          "unit": "percent",
+          "scale": "percentage_points",
+          "is_derived": false
+        },
+        {
+          "company_id": "nvda",
+          "company_name": "NVIDIA Corporation",
+          "ticker": "NVDA",
+          "fiscal_period": "Q2 FY2025",
+          "statement_basis": "income_statement",
+          "metric_name": "gross_margin_pct",
+          "value": 76.6,
+          "unit": "percent",
+          "scale": "percentage_points",
+          "is_derived": false
+        },
+        {
+          "company_id": "nvda",
+          "company_name": "NVIDIA Corporation",
+          "ticker": "NVDA",
+          "fiscal_period": "Q1 FY2025",
+          "statement_basis": "income_statement",
+          "metric_name": "gross_margin_pct",
+          "value": 75.3,
+          "unit": "percent",
+          "scale": "percentage_points",
+          "is_derived": false
+        },
+        {
+          "company_id": "nvda",
+          "company_name": "NVIDIA Corporation",
+          "ticker": "NVDA",
+          "fiscal_period": "Q4 FY2024",
+          "statement_basis": "income_statement",
+          "metric_name": "gross_margin_pct",
+          "value": 73.8,
+          "unit": "percent",
+          "scale": "percentage_points",
+          "is_derived": false
+        },
+        {
+          "company_id": "nvda",
+          "company_name": "NVIDIA Corporation",
+          "ticker": "NVDA",
+          "fiscal_period": "Q3 FY2024",
+          "statement_basis": "income_statement",
+          "metric_name": "gross_margin_pct",
+          "value": 72.5,
+          "unit": "percent",
+          "scale": "percentage_points",
+          "is_derived": false
+        },
+        {
+          "company_id": "nvda",
+          "company_name": "NVIDIA Corporation",
+          "ticker": "NVDA",
+          "fiscal_period": "Q2 FY2024",
+          "statement_basis": "income_statement",
+          "metric_name": "gross_margin_pct",
+          "value": 71.2,
+          "unit": "percent",
+          "scale": "percentage_points",
+          "is_derived": false
+        },
+        {
+          "company_id": "nvda",
+          "company_name": "NVIDIA Corporation",
+          "ticker": "NVDA",
+          "fiscal_period": "Q1 FY2024",
+          "statement_basis": "income_statement",
+          "metric_name": "gross_margin_pct",
+          "value": 69.8,
+          "unit": "percent",
+          "scale": "percentage_points",
+          "is_derived": false
+        }
+      ]
+    },
+    {
+      "query_id": "amzn_operating_income_segment_last_four_quarters",
+      "sql": "SELECT company_id, company_name, ticker, fiscal_period, statement_basis, metric_name, value, unit, scale, is_derived, segment_name FROM finance_facts WHERE company_id = 'amzn' AND metric_name = 'operating_income' AND segment_name IS NOT NULL ORDER BY fiscal_period DESC, segment_name",
+      "columns": [
+        "company_id",
+        "company_name",
+        "ticker",
+        "fiscal_period",
+        "statement_basis",
+        "metric_name",
+        "value",
+        "unit",
+        "scale",
+        "is_derived",
+        "segment_name"
+      ],
+      "metric_name": "operating_income",
+      "statement_basis": "segment_reporting",
+      "units": {
+        "value": "usd_millions"
+      },
+      "rows": [
+        {
+          "company_id": "amzn",
+          "company_name": "Amazon.com, Inc.",
+          "ticker": "AMZN",
+          "fiscal_period": "Q4 FY2025",
+          "statement_basis": "segment_reporting",
+          "metric_name": "operating_income",
+          "value": 11800,
+          "unit": "usd_millions",
+          "scale": "millions",
+          "is_derived": false,
+          "segment_name": "AWS"
+        },
+        {
+          "company_id": "amzn",
+          "company_name": "Amazon.com, Inc.",
+          "ticker": "AMZN",
+          "fiscal_period": "Q4 FY2025",
+          "statement_basis": "segment_reporting",
+          "metric_name": "operating_income",
+          "value": 6200,
+          "unit": "usd_millions",
+          "scale": "millions",
+          "is_derived": false,
+          "segment_name": "North America"
+        },
+        {
+          "company_id": "amzn",
+          "company_name": "Amazon.com, Inc.",
+          "ticker": "AMZN",
+          "fiscal_period": "Q4 FY2025",
+          "statement_basis": "segment_reporting",
+          "metric_name": "operating_income",
+          "value": 1800,
+          "unit": "usd_millions",
+          "scale": "millions",
+          "is_derived": false,
+          "segment_name": "International"
+        },
+        {
+          "company_id": "amzn",
+          "company_name": "Amazon.com, Inc.",
+          "ticker": "AMZN",
+          "fiscal_period": "Q3 FY2025",
+          "statement_basis": "segment_reporting",
+          "metric_name": "operating_income",
+          "value": 11050,
+          "unit": "usd_millions",
+          "scale": "millions",
+          "is_derived": false,
+          "segment_name": "AWS"
+        },
+        {
+          "company_id": "amzn",
+          "company_name": "Amazon.com, Inc.",
+          "ticker": "AMZN",
+          "fiscal_period": "Q3 FY2025",
+          "statement_basis": "segment_reporting",
+          "metric_name": "operating_income",
+          "value": 5900,
+          "unit": "usd_millions",
+          "scale": "millions",
+          "is_derived": false,
+          "segment_name": "North America"
+        },
+        {
+          "company_id": "amzn",
+          "company_name": "Amazon.com, Inc.",
+          "ticker": "AMZN",
+          "fiscal_period": "Q3 FY2025",
+          "statement_basis": "segment_reporting",
+          "metric_name": "operating_income",
+          "value": 1350,
+          "unit": "usd_millions",
+          "scale": "millions",
+          "is_derived": false,
+          "segment_name": "International"
+        },
+        {
+          "company_id": "amzn",
+          "company_name": "Amazon.com, Inc.",
+          "ticker": "AMZN",
+          "fiscal_period": "Q2 FY2025",
+          "statement_basis": "segment_reporting",
+          "metric_name": "operating_income",
+          "value": 10400,
+          "unit": "usd_millions",
+          "scale": "millions",
+          "is_derived": false,
+          "segment_name": "AWS"
+        },
+        {
+          "company_id": "amzn",
+          "company_name": "Amazon.com, Inc.",
+          "ticker": "AMZN",
+          "fiscal_period": "Q2 FY2025",
+          "statement_basis": "segment_reporting",
+          "metric_name": "operating_income",
+          "value": 5400,
+          "unit": "usd_millions",
+          "scale": "millions",
+          "is_derived": false,
+          "segment_name": "North America"
+        },
+        {
+          "company_id": "amzn",
+          "company_name": "Amazon.com, Inc.",
+          "ticker": "AMZN",
+          "fiscal_period": "Q2 FY2025",
+          "statement_basis": "segment_reporting",
+          "metric_name": "operating_income",
+          "value": 920,
+          "unit": "usd_millions",
+          "scale": "millions",
+          "is_derived": false,
+          "segment_name": "International"
+        },
+        {
+          "company_id": "amzn",
+          "company_name": "Amazon.com, Inc.",
+          "ticker": "AMZN",
+          "fiscal_period": "Q1 FY2025",
+          "statement_basis": "segment_reporting",
+          "metric_name": "operating_income",
+          "value": 9860,
+          "unit": "usd_millions",
+          "scale": "millions",
+          "is_derived": false,
+          "segment_name": "AWS"
+        },
+        {
+          "company_id": "amzn",
+          "company_name": "Amazon.com, Inc.",
+          "ticker": "AMZN",
+          "fiscal_period": "Q1 FY2025",
+          "statement_basis": "segment_reporting",
+          "metric_name": "operating_income",
+          "value": 4980,
+          "unit": "usd_millions",
+          "scale": "millions",
+          "is_derived": false,
+          "segment_name": "North America"
+        },
+        {
+          "company_id": "amzn",
+          "company_name": "Amazon.com, Inc.",
+          "ticker": "AMZN",
+          "fiscal_period": "Q1 FY2025",
+          "statement_basis": "segment_reporting",
+          "metric_name": "operating_income",
+          "value": 760,
+          "unit": "usd_millions",
+          "scale": "millions",
+          "is_derived": false,
+          "segment_name": "International"
+        }
+      ]
+    },
+    {
+      "query_id": "orcl_missing_period_no_data",
+      "sql": "SELECT company_id, fiscal_period, metric_name, value FROM finance_facts WHERE company_id = 'orcl' AND fiscal_period = 'Q1 FY2022' AND metric_name = 'free_cash_flow'",
+      "columns": ["company_id", "fiscal_period", "metric_name", "value"],
+      "metric_name": "free_cash_flow",
+      "statement_basis": "cash_flow_statement",
+      "units": {
+        "value": "usd_millions"
+      },
+      "rows": []
+    },
+    {
+      "query_id": "tsla_inventory_vs_revenue_growth_mismatch",
+      "sql": "SELECT company_id, company_name, ticker, fiscal_period, statement_basis, metric_name, value, unit, scale, is_derived FROM finance_facts WHERE company_id = 'tsla' AND metric_name IN ('inventory_growth_pct', 'revenue_growth_pct') ORDER BY fiscal_period DESC, metric_name",
+      "columns": [
+        "company_id",
+        "company_name",
+        "ticker",
+        "fiscal_period",
+        "statement_basis",
+        "metric_name",
+        "value",
+        "unit",
+        "scale",
+        "is_derived"
+      ],
+      "metric_name": "inventory_vs_revenue_growth",
+      "statement_basis": "derived_metrics",
+      "units": {
+        "value": "percent"
+      },
+      "rows": [
+        {
+          "company_id": "tsla",
+          "company_name": "Tesla, Inc.",
+          "ticker": "TSLA",
+          "fiscal_period": "Q2 FY2025",
+          "statement_basis": "derived_metrics",
+          "metric_name": "inventory_growth_pct",
+          "value": 24.0,
+          "unit": "percent",
+          "scale": "percentage_points",
+          "is_derived": true
+        },
+        {
+          "company_id": "tsla",
+          "company_name": "Tesla, Inc.",
+          "ticker": "TSLA",
+          "fiscal_period": "Q2 FY2025",
+          "statement_basis": "derived_metrics",
+          "metric_name": "revenue_growth_pct",
+          "value": 11.0,
+          "unit": "percent",
+          "scale": "percentage_points",
+          "is_derived": true
+        },
+        {
+          "company_id": "tsla",
+          "company_name": "Tesla, Inc.",
+          "ticker": "TSLA",
+          "fiscal_period": "Q1 FY2025",
+          "statement_basis": "derived_metrics",
+          "metric_name": "inventory_growth_pct",
+          "value": 20.0,
+          "unit": "percent",
+          "scale": "percentage_points",
+          "is_derived": true
+        },
+        {
+          "company_id": "tsla",
+          "company_name": "Tesla, Inc.",
+          "ticker": "TSLA",
+          "fiscal_period": "Q1 FY2025",
+          "statement_basis": "derived_metrics",
+          "metric_name": "revenue_growth_pct",
+          "value": 12.0,
+          "unit": "percent",
+          "scale": "percentage_points",
+          "is_derived": true
+        }
+      ]
+    }
+  ]
+}
