@@ -1,0 +1,64 @@
+{
+  "chunks": [
+    {
+      "company": "NVIDIA",
+      "filing_type": "10-Q",
+      "filing_date": "2025-11-20",
+      "fiscal_period": "Q3 FY2026",
+      "section_name": "Management's Discussion and Analysis",
+      "source_uri": "gs://fixtures/filings/nvda/q3-fy2026-mdna#chunk-001",
+      "chunk_id": "nvda-q3-fy2026-mdna-margin-001",
+      "excerpt": "Gross margin expanded because product mix shifted toward data center platforms and pricing remained disciplined.",
+      "keywords": ["gross", "margin", "drivers", "product", "mix", "pricing", "data", "center"],
+      "metadata_complete": true
+    },
+    {
+      "company": "NVIDIA",
+      "filing_type": "10-Q",
+      "filing_date": "2025-11-20",
+      "fiscal_period": "Q3 FY2026",
+      "section_name": "Results of Operations",
+      "source_uri": "gs://fixtures/filings/nvda/q3-fy2026-results#chunk-002",
+      "chunk_id": "nvda-q3-fy2026-results-margin-002",
+      "excerpt": "Management described richer accelerator mix and software attach as contributors to margin performance.",
+      "keywords": ["margin", "drivers", "accelerator", "mix", "software"],
+      "metadata_complete": true
+    },
+    {
+      "company": "NVIDIA",
+      "filing_type": "10-Q",
+      "filing_date": "2025-08-21",
+      "fiscal_period": "Q2 FY2026",
+      "section_name": "Unknown Section",
+      "source_uri": "gs://fixtures/filings/nvda/q2-fy2026-unknown#chunk-001",
+      "chunk_id": "nvda-q2-fy2026-unknown-001",
+      "excerpt": "Supply chain appendix noted component constraints, lead-time volatility, and logistics bottlenecks.",
+      "keywords": ["supply", "chain", "appendix", "constraints", "logistics"],
+      "metadata_complete": false
+    },
+    {
+      "company": "Amazon",
+      "filing_type": "10-K",
+      "filing_date": "2026-02-05",
+      "fiscal_period": "FY2025",
+      "section_name": "Risk Factors",
+      "source_uri": "gs://fixtures/filings/amzn/fy2025-risk#chunk-004",
+      "chunk_id": "amzn-fy2025-risk-margin-004",
+      "excerpt": "Higher fulfillment network costs and wage inflation could pressure operating margin in retail operations.",
+      "keywords": ["margin", "pressure", "fulfillment", "wage", "inflation"],
+      "metadata_complete": true
+    },
+    {
+      "company": "Tesla",
+      "filing_type": "10-Q",
+      "filing_date": "2025-07-23",
+      "fiscal_period": "Q2 FY2025",
+      "section_name": "Management's Discussion and Analysis",
+      "source_uri": "gs://fixtures/filings/tsla/q2-fy2025-mdna#chunk-003",
+      "chunk_id": "tsla-q2-fy2025-mdna-demand-003",
+      "excerpt": "Management said inventory normalized more slowly than expected as deliveries grew at a lower rate than production.",
+      "keywords": ["inventory", "deliveries", "production", "demand", "mismatch"],
+      "metadata_complete": true
+    }
+  ]
+}
