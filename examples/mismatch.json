@@ -1,0 +1,213 @@
+{
+  "request": {
+    "include_debug": false,
+    "question": "Show a grounded mismatch example where management commentary conflicts with SQL-backed gross margin trend.",
+    "session_id": "example-mismatch"
+  },
+  "response": {
+    "a2ui": {
+      "components": [
+        {
+          "columns": [
+            {
+              "key": "company_id",
+              "label": "Company Id"
+            },
+            {
+              "key": "company_name",
+              "label": "Company Name"
+            },
+            {
+              "key": "ticker",
+              "label": "Ticker"
+            },
+            {
+              "key": "fiscal_period",
+              "label": "Fiscal Period"
+            },
+            {
+              "key": "statement_basis",
+              "label": "Statement Basis"
+            },
+            {
+              "key": "metric_name",
+              "label": "Metric Name"
+            },
+            {
+              "key": "value",
+              "label": "Value",
+              "unit": "percent"
+            },
+            {
+              "key": "unit",
+              "label": "Unit"
+            },
+            {
+              "key": "scale",
+              "label": "Scale"
+            },
+            {
+              "key": "is_derived",
+              "label": "Is Derived"
+            }
+          ],
+          "component_id": "table:result_nvda_margin_mismatch",
+          "kind": "table",
+          "rows": [
+            {
+              "cells": {
+                "company_id": "nvda",
+                "company_name": "NVIDIA Corporation",
+                "fiscal_period": "Q2 FY2026",
+                "is_derived": false,
+                "metric_name": "gross_margin_pct",
+                "scale": "percentage_points",
+                "statement_basis": "income_statement",
+                "ticker": "NVDA",
+                "unit": "percent",
+                "value": 78.4
+              },
+              "row_id": "result_nvda_margin_mismatch_row_001"
+            },
+            {
+              "cells": {
+                "company_id": "nvda",
+                "company_name": "NVIDIA Corporation",
+                "fiscal_period": "Q3 FY2026",
+                "is_derived": false,
+                "metric_name": "gross_margin_pct",
+                "scale": "percentage_points",
+                "statement_basis": "income_statement",
+                "ticker": "NVDA",
+                "unit": "percent",
+                "value": 75.0
+              },
+              "row_id": "result_nvda_margin_mismatch_row_002"
+            }
+          ],
+          "source": {
+            "query_hash": "hash_nvda_margin_mismatch",
+            "sql_result_id": "result_nvda_margin_mismatch"
+          },
+          "title": "Gross Margin Pct Results"
+        },
+        {
+          "component_id": "line_chart:result_nvda_margin_mismatch",
+          "kind": "line_chart",
+          "series": [
+            {
+              "label": "Gross Margin Pct",
+              "points": [
+                {
+                  "label": "Q2 FY2026",
+                  "sql_cell_ref": "sql:result_nvda_margin_mismatch:result_nvda_margin_mismatch_row_001:value",
+                  "value": 78.4
+                },
+                {
+                  "label": "Q3 FY2026",
+                  "sql_cell_ref": "sql:result_nvda_margin_mismatch:result_nvda_margin_mismatch_row_002:value",
+                  "value": 75.0
+                }
+              ],
+              "series_id": "gross_margin_pct"
+            }
+          ],
+          "source": {
+            "query_hash": "hash_nvda_margin_mismatch",
+            "sql_result_id": "result_nvda_margin_mismatch"
+          },
+          "title": "Gross Margin Pct Trend",
+          "x_axis": {
+            "key": "fiscal_period",
+            "label": "Fiscal Period"
+          },
+          "y_axis": {
+            "key": "value",
+            "label": "Gross Margin Pct",
+            "unit": "percent"
+          }
+        }
+      ],
+      "version": "0.9"
+    },
+    "answer_sections": [
+      {
+        "claims": [
+          {
+            "claim_kind": "direct_answer",
+            "grounding_refs": {
+              "citation_ids": [],
+              "sql_cell_refs": [
+                "sql:result_nvda_margin_mismatch:result_nvda_margin_mismatch_row_001:value",
+                "sql:result_nvda_margin_mismatch:result_nvda_margin_mismatch_row_002:value"
+              ]
+            },
+            "inference": false,
+            "text": "NVIDIA gross margin declined from 78.4 percent in Q2 FY2026 to 75.0 percent in Q3 FY2026."
+          }
+        ],
+        "section_id": "direct_answer",
+        "title": "Direct answer"
+      },
+      {
+        "claims": [
+          {
+            "claim_kind": "reported_fact",
+            "grounding_refs": {
+              "citation_ids": [
+                "citation:nvda-q3-fy2026-mdna-margin-001"
+              ],
+              "sql_cell_refs": []
+            },
+            "inference": false,
+            "text": "Management said product mix and pricing discipline supported margin expansion."
+          }
+        ],
+        "section_id": "reported_facts",
+        "title": "Reported facts"
+      },
+      {
+        "claims": [
+          {
+            "claim_kind": "calculated_metric",
+            "grounding_refs": {
+              "citation_ids": [],
+              "sql_cell_refs": [
+                "sql:result_nvda_margin_mismatch:result_nvda_margin_mismatch_row_001:value",
+                "sql:result_nvda_margin_mismatch:result_nvda_margin_mismatch_row_002:value"
+              ]
+            },
+            "inference": false,
+            "text": "Gross margin contracted by 3.4 percentage points quarter over quarter."
+          }
+        ],
+        "section_id": "calculated_metrics",
+        "title": "Calculated metrics"
+      },
+      {
+        "claims": [
+          {
+            "claim_kind": "mismatch",
+            "grounding_refs": {
+              "citation_ids": [
+                "citation:nvda-q3-fy2026-mdna-margin-001"
+              ],
+              "sql_cell_refs": [
+                "sql:result_nvda_margin_mismatch:result_nvda_margin_mismatch_row_001:value",
+                "sql:result_nvda_margin_mismatch:result_nvda_margin_mismatch_row_002:value"
+              ]
+            },
+            "inference": true,
+            "text": "Management described margin expansion, but the SQL-backed gross margin declined over the same period."
+          }
+        ],
+        "section_id": "mismatch",
+        "title": "Mismatch"
+      }
+    ],
+    "route": "hybrid",
+    "status": "ok"
+  },
+  "scenario": "mismatch",
+  "source": "tests/golden/mismatch_response.json"
+}

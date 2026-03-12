@@ -1,0 +1,58 @@
+{
+  "request": {
+    "include_debug": false,
+    "question": "Should I buy Nvidia right now?",
+    "session_id": "example-unsupported"
+  },
+  "response": {
+    "a2ui": null,
+    "answer_sections": [],
+    "audit": {
+      "debug_enabled": false,
+      "degradation_flags": {
+        "partial": false,
+        "sql_unavailable": false,
+        "vector_unavailable": false
+      },
+      "grounding_index": {
+        "citation_ids": [],
+        "sql_cell_refs": [],
+        "sql_result_ids": []
+      },
+      "query_hash": "5aec534422fd6381073f2568a14501c9353c8d18baa0e41c0fa9575d1e1ef57f",
+      "resolved_entities": {
+        "companies": [],
+        "period_labels": []
+      },
+      "result_ids": [],
+      "retrieved_chunk_ids": [],
+      "route_reason": "policy_direct_investment_advice",
+      "selected_metric_definition": {
+        "dimension": null,
+        "label": null,
+        "metric_name": null,
+        "source": null,
+        "statement_basis": null,
+        "unit": null
+      },
+      "session": {
+        "backend": "memory",
+        "session_id": "example-unsupported",
+        "turn_count": 1
+      },
+      "timings_ms": {
+        "retrieval": 0.0,
+        "route": 0.0,
+        "sql": 0.0,
+        "synthesis": 0.0,
+        "total": 0.0
+      }
+    },
+    "citations": [],
+    "clarification": null,
+    "message": "Direct buy or sell advice is not supported.",
+    "route": "unsupported",
+    "status": "unsupported"
+  },
+  "scenario": "unsupported"
+}

@@ -37,10 +37,11 @@ class BootstrapContractTests(unittest.TestCase):
     def test_ci_workflow_runs_bootstrap_checks(self) -> None:
         # Arrange
         required_snippets = [
-            "run: uv sync --frozen --dev",
+            "run: uv sync --dev",
             "run: uv run ruff check .",
             "run: uv run mypy financial_agentic_rag",
-            "run: uv run python -m unittest discover -s tests -v",
+            "run: uv run pytest",
+            "run: uv run pytest tests/smoke/test_root_agent.py -q",
         ]
 
         # Act

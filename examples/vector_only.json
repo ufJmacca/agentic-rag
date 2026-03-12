@@ -1,0 +1,120 @@
+{
+  "request": {
+    "include_debug": false,
+    "question": "What risks did Amazon management mention around margin pressure?",
+    "session_id": "example-vector-only"
+  },
+  "response": {
+    "a2ui": null,
+    "answer_sections": [
+      {
+        "claims": [
+          {
+            "claim_id": "claim:direct_answer:e402fa57b9bc",
+            "claim_kind": "direct_answer",
+            "grounding_refs": {
+              "citation_ids": [
+                "citation:amzn-fy2025-risk-margin-004"
+              ],
+              "sql_cell_refs": []
+            },
+            "inference": false,
+            "text": "Amazon filings highlighted: Higher fulfillment network costs and wage inflation could pressure operating margin in retail operations."
+          }
+        ],
+        "section_id": "direct_answer",
+        "title": "Direct answer"
+      },
+      {
+        "claims": [
+          {
+            "claim_id": "claim:reported_facts:f3a935968f8c",
+            "claim_kind": "reported_fact",
+            "grounding_refs": {
+              "citation_ids": [
+                "citation:amzn-fy2025-risk-margin-004"
+              ],
+              "sql_cell_refs": []
+            },
+            "inference": false,
+            "text": "Higher fulfillment network costs and wage inflation could pressure operating margin in retail operations."
+          }
+        ],
+        "section_id": "reported_facts",
+        "title": "Reported facts"
+      }
+    ],
+    "audit": {
+      "citation_count": 1,
+      "debug_enabled": false,
+      "degradation_flags": {
+        "partial": false,
+        "sql_unavailable": false,
+        "vector_unavailable": false
+      },
+      "grounding_index": {
+        "citation_ids": [
+          "citation:amzn-fy2025-risk-margin-004"
+        ],
+        "sql_cell_refs": [],
+        "sql_result_ids": []
+      },
+      "query_hash": "ed6a65058531501ff1c9c74c925c3ba0f1306d24b456a6c701c0a7af11b8307e",
+      "resolved_entities": {
+        "companies": [
+          {
+            "company_id": "amzn",
+            "company_name": "Amazon.com, Inc.",
+            "ticker": "AMZN"
+          }
+        ],
+        "period_labels": []
+      },
+      "result_ids": [],
+      "retrieved_chunk_ids": [
+        "amzn-fy2025-risk-margin-004"
+      ],
+      "route_reason": "route_vector_narrative_only",
+      "selected_metric_definition": {
+        "dimension": null,
+        "label": null,
+        "metric_name": null,
+        "source": null,
+        "statement_basis": null,
+        "unit": null
+      },
+      "session": {
+        "backend": "memory",
+        "session_id": "example-vector-only",
+        "turn_count": 1
+      },
+      "timings_ms": {
+        "retrieval": 0.0,
+        "route": 0.0,
+        "sql": 0.0,
+        "synthesis": 0.0,
+        "total": 0.0
+      }
+    },
+    "citations": [
+      {
+        "chunk_id": "amzn-fy2025-risk-margin-004",
+        "citation_id": "citation:amzn-fy2025-risk-margin-004",
+        "company": "Amazon",
+        "document_id": "gs://fixtures/filings/amzn/fy2025-risk",
+        "excerpt": "Higher fulfillment network costs and wage inflation could pressure operating margin in retail operations.",
+        "filing_date": "2026-02-05",
+        "filing_type": "10-K",
+        "fiscal_label": "FY2025",
+        "locator": "chunk-004",
+        "score": 13.0,
+        "section_name": "Risk Factors"
+      }
+    ],
+    "clarification": null,
+    "message": null,
+    "route": "vector_only",
+    "status": "ok"
+  },
+  "scenario": "vector_only"
+}

@@ -1,45 +1,78 @@
 # Financial Agentic RAG Analyst
 
 This repository contains a Python 3.11 `uv` project for a financial research
-agent that combines SQL-backed financial statement analysis with vector-backed
-filing retrieval.
+agent built on Google ADK. The shipped fixture path combines SQL-backed
+financial statement analysis with vector-backed filing retrieval and returns
+contract-stable A2UI payloads plus audit metadata.
 
-## Current Slice
+## Fixture Bootstrap
 
-This slice provides:
+The documented local path is a fresh checkout running entirely in fixture mode.
+It does not require live BigQuery, Vertex AI Vector Search, or Vertex session
+infrastructure.
 
-- an importable `financial_agentic_rag.agent:root_agent` Google ADK `BaseAgent`
-  entrypoint with a callable `invoke(...)` convenience flow backed by ADK
-  `Runner`;
-- request routing across `sql_only`, `vector_only`, `hybrid`, clarification, and
-  unsupported paths;
-- env-driven adapter selection for fixture backends and enterprise BigQuery /
-  Vertex AI Vector Search stubs with explicit validation and no silent fixture fallback;
-- memory-backed sessions by default, plus a validated `vertex_session` path for
-  enterprise deployments;
-- SQL-backed A2UI payload emission, vector-backed citations, and audit payloads
-  that preserve route reasons, resolved entities, grounding indexes, timings, and
-  query hashes;
-- degraded hybrid behavior that returns `partial` responses with grounded remaining
-  evidence when one source is unavailable.
+```bash
+uv sync --dev
+cp .env.example .env
+export FINANCIAL_AGENTIC_RAG_SQL_BACKEND=mock
+export FINANCIAL_AGENTIC_RAG_VECTOR_BACKEND=mock
+export FINANCIAL_AGENTIC_RAG_SESSION_BACKEND=memory
+uv run pytest tests/smoke/test_root_agent.py -q
+uv run python - <<'PY'
+from financial_agentic_rag.agent import root_agent
+from financial_agentic_rag.models import AgentRequest
 
-## Stable Contracts
+response = root_agent.invoke(
+    AgentRequest(
+        question="Show Nvidia gross margin trend and explain the biggest drivers.",
+        session_id="readme-bootstrap",
+    )
+)
+print(response["route"])
+print(response["status"])
+print(response["audit"]["session"]["backend"])
+PY
+```
 
-Later slices should implement against these logical contracts instead of inventing new
-payload shapes:
+Expected fixture-mode bootstrap result:
 
-- `finance_v1`: SQL-backed financial statement facts, period labels, units, scaling, and
-  derived-metric provenance.
-- `filings_v1`: vector-retrieved filing excerpts with citation metadata including company,
-  filing type, filing date, fiscal period, section name, source URI, and chunk ID.
+- `route` is `hybrid`
+- `status` is `ok`
+- `response["audit"]["session"]["backend"]` is `memory`
 
-The code definitions live in `financial_agentic_rag/contracts.py`. Request and response
-models in `financial_agentic_rag/models.py` pin to these contract IDs by default.
+The verification stack used locally and in CI is:
 
-## Configuration
+```bash
+uv run ruff check .
+uv run mypy financial_agentic_rag
+uv run pytest
+uv run pytest tests/smoke/test_root_agent.py -q
+```
 
-Required and supported environment variables are documented in `.env.example` and parsed by
-`financial_agentic_rag/config.py`:
+## Enterprise Mode
+
+Enterprise mode is explicit and never falls back to fixtures.
+
+- `FINANCIAL_AGENTIC_RAG_SQL_BACKEND=bigquery`
+- `FINANCIAL_AGENTIC_RAG_VECTOR_BACKEND=vertex_ai_vector_search`
+- `FINANCIAL_AGENTIC_RAG_SESSION_BACKEND=vertex_session`
+- `FINANCIAL_AGENTIC_RAG_SQL_DSN=bigquery://<project>.<dataset>`
+- `FINANCIAL_AGENTIC_RAG_VECTOR_INDEX=projects/<project>/locations/<location>/indexes/<index>`
+- `FINANCIAL_AGENTIC_RAG_GOOGLE_CLOUD_PROJECT=<project>`
+- `FINANCIAL_AGENTIC_RAG_GOOGLE_CLOUD_LOCATION=<location>`
+
+Fixture mode remains:
+
+- `FINANCIAL_AGENTIC_RAG_SQL_BACKEND=mock`
+- `FINANCIAL_AGENTIC_RAG_VECTOR_BACKEND=mock`
+- `FINANCIAL_AGENTIC_RAG_SESSION_BACKEND=memory`
+
+If enterprise mode is selected with missing or malformed source identifiers, the
+agent raises a configuration error instead of silently switching to fixtures.
+
+The full configuration surface parsed by
+[`financial_agentic_rag/config.py`](/workspace/agentic-rag/.ai-native/worktrees/20260311T091140355466Z-financial-agentic-rag/far-10-docs-ci-hardening/financial_agentic_rag/config.py)
+is:
 
 - `FINANCIAL_AGENTIC_RAG_SQL_BACKEND`
 - `FINANCIAL_AGENTIC_RAG_VECTOR_BACKEND`
@@ -57,73 +90,110 @@ Required and supported environment variables are documented in `.env.example` an
 - `FINANCIAL_AGENTIC_RAG_GOOGLE_CLOUD_PROJECT`
 - `FINANCIAL_AGENTIC_RAG_GOOGLE_CLOUD_LOCATION`
 
-Supported default backend values are:
+## Logical Contract Mapping
 
-- SQL: `mock` or `bigquery`
-- vector: `mock` or `vertex_ai_vector_search`
-- session: `memory` or `vertex_session`
-- audit mode: `off`, `summary`, or `full`
+Later work should extend the existing contract IDs instead of inventing new
+shapes. The source of truth for contract IDs and required fields is
+[`financial_agentic_rag/contracts.py`](/workspace/agentic-rag/.ai-native/worktrees/20260311T091140355466Z-financial-agentic-rag/far-10-docs-ci-hardening/financial_agentic_rag/contracts.py).
 
-## Getting Started
+| Logical contract | Purpose | Fixture source | Runtime surface |
+| --- | --- | --- | --- |
+| `finance_v1` | SQL-backed financial facts, units, scaling, and derived-metric provenance | `tests/fixtures/sql/catalog.json` | SQL execution results, `response["a2ui"]`, and SQL audit provenance |
+| `filings_v1` | Citation-ready filing excerpts and retrieval metadata | `tests/fixtures/vector/catalog.json` | `response["citations"]`, grounded narrative claims, and retrieval audit provenance |
 
-```bash
-uv sync --dev
-uv run python - <<'PY'
-from financial_agentic_rag.agent import root_agent
-from financial_agentic_rag.models import AgentRequest
+Request defaults in
+[`financial_agentic_rag/models.py`](/workspace/agentic-rag/.ai-native/worktrees/20260311T091140355466Z-financial-agentic-rag/far-10-docs-ci-hardening/financial_agentic_rag/models.py)
+pin both contract IDs, and the configuration layer rejects overrides that do
+not match `finance_v1` and `filings_v1`.
 
-response = root_agent.invoke(
-    AgentRequest(question="Show Nvidia gross margin trend and explain the biggest drivers.")
-)
-print(response["route"])
-print(response["status"])
-PY
-```
+## Supported Metrics And Formulas
 
-## Developer Commands
+Reported metrics resolved directly from fixture and warehouse facts:
 
-```bash
-uv run ruff check .
-uv run mypy financial_agentic_rag
-uv run python -m unittest discover -s tests -v
-```
+- `revenue`
+- `cost_of_revenue`
+- `operating_income`
+- `operating_cash_flow`
+- `capital_expenditures`
+- `short_term_debt`
+- `long_term_debt`
+- `total_debt`
+- `total_equity`
+- `inventory`
+- `current_assets`
+- `current_liabilities`
+- `working_capital`
+- `gross_margin_pct`
 
-## Enterprise Configuration
+Derived metrics and formulas currently modeled in
+[`financial_agentic_rag/metrics/derived.py`](/workspace/agentic-rag/.ai-native/worktrees/20260311T091140355466Z-financial-agentic-rag/far-10-docs-ci-hardening/financial_agentic_rag/metrics/derived.py):
 
-The local and CI path uses fixture adapters by default:
+- `free cash flow = operating cash flow - capital expenditures`
+- `gross margin = (revenue - cost of revenue) / revenue`
+- `operating margin = operating income / revenue`
+- `debt-to-equity = total debt / total equity`
+- `working capital = current assets - current liabilities`
+- `working capital change = current working capital - prior working capital`
+- `YoY growth = (current - prior) / prior * 100`
+- `QoQ growth = (current - prior) / prior * 100`
+- `inventory vs revenue growth = inventory growth pct - revenue growth pct`
 
-- `FINANCIAL_AGENTIC_RAG_SQL_BACKEND=mock`
-- `FINANCIAL_AGENTIC_RAG_VECTOR_BACKEND=mock`
-- `FINANCIAL_AGENTIC_RAG_SESSION_BACKEND=memory`
+The metric registry also documents aliases such as `fcf`, `cogs`, `capex`,
+`ebit`, and common equity or debt synonyms.
 
-Enterprise mode is explicit and never falls back to fixtures:
-
-- BigQuery requires `FINANCIAL_AGENTIC_RAG_SQL_DSN=bigquery://<project>.<dataset>`
-- Vertex AI Vector Search requires:
-  `FINANCIAL_AGENTIC_RAG_VECTOR_INDEX=projects/<project>/locations/<location>/indexes/<index>`
-- `vertex_session` requires both
-  `FINANCIAL_AGENTIC_RAG_GOOGLE_CLOUD_PROJECT` and
-  `FINANCIAL_AGENTIC_RAG_GOOGLE_CLOUD_LOCATION`
-
-If enterprise mode is selected with missing, malformed, or unavailable source names,
-the agent raises a clear configuration error instead of switching to fixtures.
-
-## Audit Behavior
+## Audit And Debug Behavior
 
 Every response includes an `audit` payload with:
 
-- route reason and resolved entities;
-- selected metric definition;
-- retrieved chunk IDs and SQL result IDs;
-- grounding index, degradation flags, timings, and query hash;
-- full SQL text only when request debug is enabled.
+- route reason
+- resolved companies and fiscal period labels
+- selected metric definition
+- retrieved chunk IDs
+- SQL result IDs
+- grounding index entries for citation IDs and SQL cell refs
+- degradation flags
+- measured timings
+- session metadata
+- query hash
 
-## Known Limitations
+Debugging behavior is gated by either `AgentRequest(include_debug=True)` or
+`FINANCIAL_AGENTIC_RAG_DEBUG=true`.
 
-The enterprise BigQuery and Vertex AI Vector Search integrations in this slice are
-validated stubs. They enforce configuration shape and source naming, but they do not
-establish real cloud connections inside local test runs.
+- `query hash` is always present
+- `sql_text` is omitted by default
+- `sql_text` is included only when debug is enabled
+- `include_debug` does not change routing; it only expands the audit payload
 
-The `vertex_session` path is also a validated local stub: it preserves the named
-enterprise session mode and ADK session semantics for tests, while deferring real
-Vertex-backed session persistence to a later slice.
+`FINANCIAL_AGENTIC_RAG_AUDIT_MODE` accepts `off`, `summary`, and `full`, but the
+current v1 implementation always emits the summary audit surface above. That
+setting is validated now for forward compatibility with a later audit-shaping
+slice.
+
+## Examples
+
+The `examples/` directory contains fixture-backed request and response artifacts
+for the required handoff scenarios:
+
+- [`examples/sql_only.json`](/workspace/agentic-rag/.ai-native/worktrees/20260311T091140355466Z-financial-agentic-rag/far-10-docs-ci-hardening/examples/sql_only.json)
+- [`examples/vector_only.json`](/workspace/agentic-rag/.ai-native/worktrees/20260311T091140355466Z-financial-agentic-rag/far-10-docs-ci-hardening/examples/vector_only.json)
+- [`examples/hybrid.json`](/workspace/agentic-rag/.ai-native/worktrees/20260311T091140355466Z-financial-agentic-rag/far-10-docs-ci-hardening/examples/hybrid.json)
+- [`examples/clarification_required.json`](/workspace/agentic-rag/.ai-native/worktrees/20260311T091140355466Z-financial-agentic-rag/far-10-docs-ci-hardening/examples/clarification_required.json)
+- [`examples/unsupported.json`](/workspace/agentic-rag/.ai-native/worktrees/20260311T091140355466Z-financial-agentic-rag/far-10-docs-ci-hardening/examples/unsupported.json)
+- [`examples/mismatch.json`](/workspace/agentic-rag/.ai-native/worktrees/20260311T091140355466Z-financial-agentic-rag/far-10-docs-ci-hardening/examples/mismatch.json)
+
+Each live example stores the exact request plus a normalized response payload
+with deterministic zeroed timings. The mismatch example is a shipped contract
+artifact sourced from the grounded-response golden fixture.
+
+## Known V1 Deferrals
+
+- The BigQuery adapter and Vertex AI Vector Search adapter validate naming and
+  configuration shape, but they do not open live cloud connections in local or
+  CI runs.
+- `vertex_session` is a validated in-memory stub that preserves session backend
+  labeling without implementing real Vertex-backed persistence.
+- `FINANCIAL_AGENTIC_RAG_AUDIT_MODE` is parsed and validated, but it does not
+  yet change the response payload shape.
+- The mismatch handoff sample is kept as a contract-level example in
+  `examples/mismatch.json` so downstream teams can build against the grounded
+  response schema without depending on a separate end-to-end mismatch router.

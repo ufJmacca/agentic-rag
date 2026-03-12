@@ -1,0 +1,410 @@
+{
+  "request": {
+    "include_debug": false,
+    "question": "Show Nvidia gross margin trend and explain the biggest drivers.",
+    "session_id": "example-hybrid"
+  },
+  "response": {
+    "a2ui": {
+      "components": [
+        {
+          "columns": [
+            {
+              "key": "company_id",
+              "label": "Company Id"
+            },
+            {
+              "key": "company_name",
+              "label": "Company Name"
+            },
+            {
+              "key": "ticker",
+              "label": "Ticker"
+            },
+            {
+              "key": "fiscal_period",
+              "label": "Fiscal Period"
+            },
+            {
+              "key": "statement_basis",
+              "label": "Statement Basis"
+            },
+            {
+              "key": "metric_name",
+              "label": "Metric Name"
+            },
+            {
+              "key": "value",
+              "label": "Value",
+              "unit": "percent"
+            },
+            {
+              "key": "unit",
+              "label": "Unit"
+            },
+            {
+              "key": "scale",
+              "label": "Scale"
+            },
+            {
+              "key": "is_derived",
+              "label": "Is Derived"
+            }
+          ],
+          "component_id": "table:result_a77e1502eb95",
+          "kind": "table",
+          "rows": [
+            {
+              "cells": {
+                "company_id": "nvda",
+                "company_name": "NVIDIA Corporation",
+                "fiscal_period": "Q4 FY2025",
+                "is_derived": false,
+                "metric_name": "gross_margin_pct",
+                "scale": "percentage_points",
+                "statement_basis": "income_statement",
+                "ticker": "NVDA",
+                "unit": "percent",
+                "value": 78.4
+              },
+              "row_id": "result_a77e1502eb95_row_001"
+            },
+            {
+              "cells": {
+                "company_id": "nvda",
+                "company_name": "NVIDIA Corporation",
+                "fiscal_period": "Q3 FY2025",
+                "is_derived": false,
+                "metric_name": "gross_margin_pct",
+                "scale": "percentage_points",
+                "statement_basis": "income_statement",
+                "ticker": "NVDA",
+                "unit": "percent",
+                "value": 77.9
+              },
+              "row_id": "result_a77e1502eb95_row_002"
+            },
+            {
+              "cells": {
+                "company_id": "nvda",
+                "company_name": "NVIDIA Corporation",
+                "fiscal_period": "Q2 FY2025",
+                "is_derived": false,
+                "metric_name": "gross_margin_pct",
+                "scale": "percentage_points",
+                "statement_basis": "income_statement",
+                "ticker": "NVDA",
+                "unit": "percent",
+                "value": 76.6
+              },
+              "row_id": "result_a77e1502eb95_row_003"
+            },
+            {
+              "cells": {
+                "company_id": "nvda",
+                "company_name": "NVIDIA Corporation",
+                "fiscal_period": "Q1 FY2025",
+                "is_derived": false,
+                "metric_name": "gross_margin_pct",
+                "scale": "percentage_points",
+                "statement_basis": "income_statement",
+                "ticker": "NVDA",
+                "unit": "percent",
+                "value": 75.3
+              },
+              "row_id": "result_a77e1502eb95_row_004"
+            },
+            {
+              "cells": {
+                "company_id": "nvda",
+                "company_name": "NVIDIA Corporation",
+                "fiscal_period": "Q4 FY2024",
+                "is_derived": false,
+                "metric_name": "gross_margin_pct",
+                "scale": "percentage_points",
+                "statement_basis": "income_statement",
+                "ticker": "NVDA",
+                "unit": "percent",
+                "value": 73.8
+              },
+              "row_id": "result_a77e1502eb95_row_005"
+            },
+            {
+              "cells": {
+                "company_id": "nvda",
+                "company_name": "NVIDIA Corporation",
+                "fiscal_period": "Q3 FY2024",
+                "is_derived": false,
+                "metric_name": "gross_margin_pct",
+                "scale": "percentage_points",
+                "statement_basis": "income_statement",
+                "ticker": "NVDA",
+                "unit": "percent",
+                "value": 72.5
+              },
+              "row_id": "result_a77e1502eb95_row_006"
+            },
+            {
+              "cells": {
+                "company_id": "nvda",
+                "company_name": "NVIDIA Corporation",
+                "fiscal_period": "Q2 FY2024",
+                "is_derived": false,
+                "metric_name": "gross_margin_pct",
+                "scale": "percentage_points",
+                "statement_basis": "income_statement",
+                "ticker": "NVDA",
+                "unit": "percent",
+                "value": 71.2
+              },
+              "row_id": "result_a77e1502eb95_row_007"
+            },
+            {
+              "cells": {
+                "company_id": "nvda",
+                "company_name": "NVIDIA Corporation",
+                "fiscal_period": "Q1 FY2024",
+                "is_derived": false,
+                "metric_name": "gross_margin_pct",
+                "scale": "percentage_points",
+                "statement_basis": "income_statement",
+                "ticker": "NVDA",
+                "unit": "percent",
+                "value": 69.8
+              },
+              "row_id": "result_a77e1502eb95_row_008"
+            }
+          ],
+          "source": {
+            "query_hash": "a77e1502eb957ea8d89f9ec3f1127811765f7fb9f9fc0e8addbb539af442d9dc",
+            "sql_result_id": "result_a77e1502eb95"
+          },
+          "title": "Gross Margin Pct Results"
+        },
+        {
+          "component_id": "line_chart:result_a77e1502eb95",
+          "kind": "line_chart",
+          "series": [
+            {
+              "label": "Gross Margin Pct",
+              "points": [
+                {
+                  "label": "Q4 FY2025",
+                  "sql_cell_ref": "sql:result_a77e1502eb95:result_a77e1502eb95_row_001:value",
+                  "value": 78.4
+                },
+                {
+                  "label": "Q3 FY2025",
+                  "sql_cell_ref": "sql:result_a77e1502eb95:result_a77e1502eb95_row_002:value",
+                  "value": 77.9
+                },
+                {
+                  "label": "Q2 FY2025",
+                  "sql_cell_ref": "sql:result_a77e1502eb95:result_a77e1502eb95_row_003:value",
+                  "value": 76.6
+                },
+                {
+                  "label": "Q1 FY2025",
+                  "sql_cell_ref": "sql:result_a77e1502eb95:result_a77e1502eb95_row_004:value",
+                  "value": 75.3
+                },
+                {
+                  "label": "Q4 FY2024",
+                  "sql_cell_ref": "sql:result_a77e1502eb95:result_a77e1502eb95_row_005:value",
+                  "value": 73.8
+                },
+                {
+                  "label": "Q3 FY2024",
+                  "sql_cell_ref": "sql:result_a77e1502eb95:result_a77e1502eb95_row_006:value",
+                  "value": 72.5
+                },
+                {
+                  "label": "Q2 FY2024",
+                  "sql_cell_ref": "sql:result_a77e1502eb95:result_a77e1502eb95_row_007:value",
+                  "value": 71.2
+                },
+                {
+                  "label": "Q1 FY2024",
+                  "sql_cell_ref": "sql:result_a77e1502eb95:result_a77e1502eb95_row_008:value",
+                  "value": 69.8
+                }
+              ],
+              "series_id": "gross_margin_pct"
+            }
+          ],
+          "source": {
+            "query_hash": "a77e1502eb957ea8d89f9ec3f1127811765f7fb9f9fc0e8addbb539af442d9dc",
+            "sql_result_id": "result_a77e1502eb95"
+          },
+          "title": "Gross Margin Pct Trend",
+          "x_axis": {
+            "key": "fiscal_period",
+            "label": "Fiscal Period"
+          },
+          "y_axis": {
+            "key": "value",
+            "label": "Gross Margin Pct",
+            "unit": "percent"
+          }
+        }
+      ],
+      "version": "0.9"
+    },
+    "answer_sections": [
+      {
+        "claims": [
+          {
+            "claim_id": "claim:direct_answer:5b8cb439e134",
+            "claim_kind": "direct_answer",
+            "grounding_refs": {
+              "citation_ids": [],
+              "sql_cell_refs": [
+                "sql:result_a77e1502eb95:result_a77e1502eb95_row_008:value",
+                "sql:result_a77e1502eb95:result_a77e1502eb95_row_001:value"
+              ]
+            },
+            "inference": false,
+            "text": "NVIDIA Corporation gross margin moved from 69.8 percent in Q1 FY2024 to 78.4 percent in Q4 FY2025."
+          }
+        ],
+        "section_id": "direct_answer",
+        "title": "Direct answer"
+      },
+      {
+        "claims": [
+          {
+            "claim_id": "claim:reported_facts:064dc4da4e3e",
+            "claim_kind": "reported_fact",
+            "grounding_refs": {
+              "citation_ids": [
+                "citation:nvda-q3-fy2026-mdna-margin-001"
+              ],
+              "sql_cell_refs": []
+            },
+            "inference": false,
+            "text": "Gross margin expanded because product mix shifted toward data center platforms and pricing remained disciplined."
+          }
+        ],
+        "section_id": "reported_facts",
+        "title": "Reported facts"
+      },
+      {
+        "claims": [
+          {
+            "claim_id": "claim:mismatch:527a8171ffb2",
+            "claim_kind": "mismatch",
+            "grounding_refs": {
+              "citation_ids": [
+                "citation:nvda-q3-fy2026-mdna-margin-001",
+                "citation:nvda-q3-fy2026-results-margin-002"
+              ],
+              "sql_cell_refs": [
+                "sql:result_a77e1502eb95:result_a77e1502eb95_row_008:value",
+                "sql:result_a77e1502eb95:result_a77e1502eb95_row_001:value"
+              ]
+            },
+            "inference": true,
+            "text": "Management described margin expansion, but the SQL-backed gross margin declined over the same period."
+          }
+        ],
+        "section_id": "mismatch",
+        "title": "Mismatch"
+      }
+    ],
+    "audit": {
+      "citation_count": 2,
+      "debug_enabled": false,
+      "degradation_flags": {
+        "partial": false,
+        "sql_unavailable": false,
+        "vector_unavailable": false
+      },
+      "grounding_index": {
+        "citation_ids": [
+          "citation:nvda-q3-fy2026-mdna-margin-001",
+          "citation:nvda-q3-fy2026-results-margin-002"
+        ],
+        "sql_cell_refs": [
+          "sql:result_a77e1502eb95:result_a77e1502eb95_row_008:value",
+          "sql:result_a77e1502eb95:result_a77e1502eb95_row_001:value"
+        ],
+        "sql_result_ids": [
+          "result_a77e1502eb95"
+        ]
+      },
+      "query_hash": "a77e1502eb957ea8d89f9ec3f1127811765f7fb9f9fc0e8addbb539af442d9dc",
+      "resolved_entities": {
+        "companies": [
+          {
+            "company_id": "nvda",
+            "company_name": "NVIDIA Corporation",
+            "ticker": "NVDA"
+          }
+        ],
+        "period_labels": []
+      },
+      "result_ids": [
+        "result_a77e1502eb95"
+      ],
+      "retrieved_chunk_ids": [
+        "nvda-q3-fy2026-mdna-margin-001",
+        "nvda-q3-fy2026-results-margin-002",
+        "nvda-q2-fy2026-unknown-001"
+      ],
+      "route_reason": "route_hybrid_narrative_and_quantitative",
+      "selected_metric_definition": {
+        "dimension": null,
+        "label": "gross margin",
+        "metric_name": "gross_margin_pct",
+        "source": "modeled_metric",
+        "statement_basis": "income_statement",
+        "unit": "percent"
+      },
+      "session": {
+        "backend": "memory",
+        "session_id": "example-hybrid",
+        "turn_count": 1
+      },
+      "timings_ms": {
+        "retrieval": 0.0,
+        "route": 0.0,
+        "sql": 0.0,
+        "synthesis": 0.0,
+        "total": 0.0
+      }
+    },
+    "citations": [
+      {
+        "chunk_id": "nvda-q3-fy2026-mdna-margin-001",
+        "citation_id": "citation:nvda-q3-fy2026-mdna-margin-001",
+        "company": "NVIDIA",
+        "document_id": "gs://fixtures/filings/nvda/q3-fy2026-mdna",
+        "excerpt": "Gross margin expanded because product mix shifted toward data center platforms and pricing remained disciplined.",
+        "filing_date": "2025-11-20",
+        "filing_type": "10-Q",
+        "fiscal_label": "Q3 FY2026",
+        "locator": "chunk-001",
+        "score": 16.0,
+        "section_name": "Management's Discussion and Analysis"
+      },
+      {
+        "chunk_id": "nvda-q3-fy2026-results-margin-002",
+        "citation_id": "citation:nvda-q3-fy2026-results-margin-002",
+        "company": "NVIDIA",
+        "document_id": "gs://fixtures/filings/nvda/q3-fy2026-results",
+        "excerpt": "Management described richer accelerator mix and software attach as contributors to margin performance.",
+        "filing_date": "2025-11-20",
+        "filing_type": "10-Q",
+        "fiscal_label": "Q3 FY2026",
+        "locator": "chunk-002",
+        "score": 14.0,
+        "section_name": "Results of Operations"
+      }
+    ],
+    "clarification": null,
+    "message": null,
+    "route": "hybrid",
+    "status": "ok"
+  },
+  "scenario": "hybrid"
+}
