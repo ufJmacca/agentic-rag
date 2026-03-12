@@ -3,7 +3,6 @@ from __future__ import annotations
 from collections import defaultdict
 
 from financial_agentic_rag.sql.executor import SqlExecutionResult, SqlResultRow
-
 from financial_agentic_rag.synthesis.grounding import build_sql_cell_ref
 
 
@@ -97,7 +96,7 @@ def _build_bar_chart_component(sql_result: SqlExecutionResult) -> dict[str, obje
     for row in sql_result.rows:
         category = row.values.get(category_key)
         value = row.values.get("value")
-        if isinstance(category, str) and not isinstance(value, bool) and isinstance(value, int | float):
+        if isinstance(category, str) and _is_numeric_scalar(value):
             bars.append(
                 {
                     "category": category,
@@ -187,7 +186,7 @@ def _build_points(
     for row in rows:
         label = row.values.get("fiscal_period")
         value = row.values.get("value")
-        if isinstance(label, str) and not isinstance(value, bool) and isinstance(value, int | float):
+        if isinstance(label, str) and _is_numeric_scalar(value):
             points.append(
                 {
                     "label": label,
@@ -229,11 +228,11 @@ def _categorical_key(sql_result: SqlExecutionResult) -> str | None:
 
 
 def _has_numeric_values(rows: tuple[SqlResultRow, ...]) -> bool:
-    return all(
-        not isinstance(row.values.get("value"), bool)
-        and isinstance(row.values.get("value"), int | float)
-        for row in rows
-    )
+    return all(_is_numeric_scalar(row.values.get("value")) for row in rows)
+
+
+def _is_numeric_scalar(value: object) -> bool:
+    return not isinstance(value, bool) and isinstance(value, int | float)
 
 
 def _humanize(value: str) -> str:

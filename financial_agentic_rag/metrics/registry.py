@@ -92,6 +92,14 @@ REPORTED_METRIC_REGISTRY: dict[str, ReportedMetricDefinition] = {
         unit="usd",
         aliases=("capex", "capital expenditure", "capital spending"),
     ),
+    "free_cash_flow": ReportedMetricDefinition(
+        canonical_name="free_cash_flow",
+        statement_basis="cash_flow_statement",
+        unit="usd",
+        aliases=("fcf", "free cash flow"),
+        rollup_inputs=("operating_cash_flow", "capital_expenditures"),
+        rollup_operator="difference",
+    ),
     "short_term_debt": ReportedMetricDefinition(
         canonical_name="short_term_debt",
         statement_basis="balance_sheet",
@@ -149,6 +157,13 @@ REPORTED_METRIC_REGISTRY: dict[str, ReportedMetricDefinition] = {
         aliases=("net working capital", "working capital"),
         rollup_inputs=("current_assets", "current_liabilities"),
         rollup_operator="difference",
+    ),
+    "gross_margin_pct": ReportedMetricDefinition(
+        canonical_name="gross_margin_pct",
+        statement_basis="income_statement",
+        unit="percent",
+        currency=None,
+        aliases=("gross margin", "gross margin percent", "gross margin percentage"),
     ),
 }
 
