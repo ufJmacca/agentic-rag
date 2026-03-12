@@ -233,9 +233,7 @@ class GroundingValidatorTests(unittest.TestCase):
         )
 
         # Assert
-        sections_by_id = {
-            section["section_id"]: section for section in response["answer_sections"]
-        }
+        sections_by_id = {section["section_id"]: section for section in response["answer_sections"]}
         self.assertEqual("partial", response["status"])
         self.assertNotIn("interpretation", sections_by_id)
         self.assertIn("limitations", sections_by_id)
@@ -276,7 +274,9 @@ class GroundingValidatorTests(unittest.TestCase):
             ClaimDraft(
                 section="reported_facts",
                 kind="reported_fact",
-                text="Management said product mix and pricing discipline supported margin expansion.",
+                text=(
+                    "Management said product mix and pricing discipline supported margin expansion."
+                ),
                 citation_ids=(citation.citation_id,),
             ),
             ClaimDraft(
@@ -304,9 +304,7 @@ class GroundingValidatorTests(unittest.TestCase):
         )
 
         # Assert
-        sections_by_id = {
-            section["section_id"]: section for section in response["answer_sections"]
-        }
+        sections_by_id = {section["section_id"]: section for section in response["answer_sections"]}
         self.assertEqual("ok", response["status"])
         self.assertNotIn("interpretation", sections_by_id)
         self.assertIn("mismatch", sections_by_id)
@@ -326,9 +324,7 @@ class GroundingValidatorTests(unittest.TestCase):
             mismatch_claim["text"],
         )
         all_claim_texts = [
-            claim["text"]
-            for section in response["answer_sections"]
-            for claim in section["claims"]
+            claim["text"] for section in response["answer_sections"] for claim in section["claims"]
         ]
         self.assertNotIn(unsupported_interpretation, all_claim_texts)
 
@@ -365,9 +361,7 @@ class GroundingValidatorTests(unittest.TestCase):
         )
 
         # Assert
-        sections_by_id = {
-            section["section_id"]: section for section in response["answer_sections"]
-        }
+        sections_by_id = {section["section_id"]: section for section in response["answer_sections"]}
         self.assertEqual("partial", response["status"])
         self.assertNotIn("reported_facts", sections_by_id)
         self.assertIn("limitations", sections_by_id)
