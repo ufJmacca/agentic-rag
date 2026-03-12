@@ -1,11 +1,19 @@
 from __future__ import annotations
 
+import hashlib
 import json
 from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
 
+from sqlglot import exp, parse
+from sqlglot.errors import ParseError
+
 from financial_agentic_rag.contracts import FINANCE_CONTRACT_ID
+from financial_agentic_rag.metrics.registry import (
+    ReportedMetricDefinition,
+    resolve_metric,
+)
 from financial_agentic_rag.models import NumericValue
 
 DEFAULT_SQL_FIXTURE_PATH = (
@@ -109,18 +117,305 @@ class FixtureSqlWarehouseAdapter:
         if query is None:
             query = self._queries_by_sql.get(_normalize_sql(statement))
 
-        if query is None:
-            raise KeyError(f"Unknown fixture SQL statement: {statement!r}")
+        if query is not None:
+            return SqlFixtureResult(
+                query_id=query.query_id,
+                sql=query.sql,
+                columns=query.columns,
+                metric_name=query.metric_name,
+                statement_basis=query.statement_basis,
+                units=dict(query.units),
+                rows=query.rows,
+            )
 
-        return SqlFixtureResult(
-            query_id=query.query_id,
-            sql=query.sql,
-            columns=query.columns,
-            metric_name=query.metric_name,
-            statement_basis=query.statement_basis,
-            units=dict(query.units),
-            rows=query.rows,
+        return _execute_generated_sql(
+            statement,
+            fact_rows=self._all_fact_rows(),
         )
+
+    def _all_fact_rows(self) -> tuple[FinanceFactRow, ...]:
+        deduped_rows: dict[tuple[object, ...], FinanceFactRow] = {}
+        for query in self.catalog.queries:
+            for row in query.rows:
+                row_key = (
+                    row.company_id,
+                    row.company_name,
+                    row.ticker,
+                    row.fiscal_period,
+                    row.statement_basis,
+                    row.metric_name,
+                    row.value,
+                    row.unit,
+                    row.scale,
+                    row.is_derived,
+                    row.segment_name,
+                )
+                deduped_rows.setdefault(row_key, row)
+        return tuple(deduped_rows.values())
+
+
+def _execute_generated_sql(
+    statement: str,
+    *,
+    fact_rows: tuple[FinanceFactRow, ...],
+) -> SqlFixtureResult:
+    parsed_statement = _parse_select_statement(statement)
+    columns = _selected_columns(parsed_statement)
+
+    if parsed_statement.args.get("with") is None:
+        rows, metric_name, statement_basis = _materialize_reported_rows(
+            parsed_statement,
+            fact_rows=fact_rows,
+        )
+    else:
+        rows, metric_name, statement_basis = _materialize_rollup_rows(
+            parsed_statement,
+            fact_rows=fact_rows,
+        )
+
+    metric_definition = resolve_metric(metric_name)
+    value_unit = rows[0].unit if rows else metric_definition.unit
+    query_hash = hashlib.sha256(_normalize_sql(statement).encode("utf-8")).hexdigest()
+    return SqlFixtureResult(
+        query_id=f"generated_{query_hash[:12]}",
+        sql=statement,
+        columns=columns,
+        metric_name=metric_name,
+        statement_basis=statement_basis,
+        units={"value": value_unit},
+        rows=rows,
+    )
+
+
+def _parse_select_statement(statement: str) -> exp.Select:
+    try:
+        parsed_statements = parse(statement)
+    except ParseError as exc:
+        raise KeyError(f"Unknown fixture SQL statement: {statement!r}") from exc
+
+    if len(parsed_statements) != 1 or not isinstance(parsed_statements[0], exp.Select):
+        raise KeyError(f"Unknown fixture SQL statement: {statement!r}")
+
+    return parsed_statements[0]
+
+
+def _selected_columns(statement: exp.Select) -> tuple[str, ...]:
+    return tuple(
+        projection.alias_or_name
+        for projection in statement.expressions
+        if projection.alias_or_name
+    )
+
+
+def _materialize_reported_rows(
+    statement: exp.Select,
+    *,
+    fact_rows: tuple[FinanceFactRow, ...],
+) -> tuple[tuple[FinanceFactRow, ...], str, str]:
+    metric_names = _extract_filter_values(statement, "metric_name")
+    company_ids = _extract_filter_values(statement, "company_id")
+    period_labels = _extract_filter_values(statement, "fiscal_period")
+    require_segment = _requires_non_null(statement, "segment_name")
+    scoped_rows = tuple(
+        row
+        for row in fact_rows
+        if _row_matches_filters(
+            row,
+            metric_names=metric_names,
+            company_ids=company_ids,
+            period_labels=period_labels,
+            require_segment=require_segment,
+        )
+    )
+    ordered_rows = _sort_rows(scoped_rows, statement)
+    limit = _extract_limit(statement)
+    if limit is not None:
+        ordered_rows = ordered_rows[:limit]
+
+    metric_name = metric_names[0]
+    if ordered_rows:
+        statement_basis = ordered_rows[0].statement_basis
+    else:
+        statement_basis = resolve_metric(metric_name).statement_basis
+    return ordered_rows, metric_name, statement_basis
+
+
+def _materialize_rollup_rows(
+    statement: exp.Select,
+    *,
+    fact_rows: tuple[FinanceFactRow, ...],
+) -> tuple[tuple[FinanceFactRow, ...], str, str]:
+    metric_name = _extract_projected_literal(statement, "metric_name")
+    metric_definition = resolve_metric(metric_name)
+    input_metric_names = _extract_filter_values(statement, "metric_name")
+    company_ids = _extract_filter_values(statement, "company_id")
+    period_labels = _extract_filter_values(statement, "fiscal_period")
+    require_segment = _requires_non_null(statement, "segment_name")
+    statement_basis = _extract_projected_literal(statement, "statement_basis")
+    selected_columns = _selected_columns(statement)
+    grouped_rows: dict[tuple[str, str, str, str, str | None], list[FinanceFactRow]] = {}
+
+    for row in fact_rows:
+        if not _row_matches_filters(
+            row,
+            metric_names=input_metric_names,
+            company_ids=company_ids,
+            period_labels=period_labels,
+            require_segment=require_segment,
+        ):
+            continue
+        if row.metric_name not in metric_definition.rollup_inputs:
+            continue
+        key = (
+            row.company_id,
+            row.company_name,
+            row.ticker,
+            row.fiscal_period,
+            row.segment_name if "segment_name" in selected_columns else None,
+        )
+        grouped_rows.setdefault(key, []).append(row)
+
+    materialized_rows = tuple(
+        FinanceFactRow(
+            company_id=company_id,
+            company_name=company_name,
+            ticker=ticker,
+            fiscal_period=fiscal_period,
+            statement_basis=statement_basis,
+            metric_name=metric_name,
+            value=_calculate_rollup_value(metric_definition, rows),
+            unit=rows[0].unit,
+            scale=rows[0].scale,
+            is_derived=True,
+            segment_name=segment_name,
+        )
+        for (
+            company_id,
+            company_name,
+            ticker,
+            fiscal_period,
+            segment_name,
+        ), rows in grouped_rows.items()
+    )
+    ordered_rows = _sort_rows(materialized_rows, statement)
+    limit = _extract_limit(statement)
+    if limit is not None:
+        ordered_rows = ordered_rows[:limit]
+
+    return ordered_rows, metric_name, statement_basis
+
+
+def _row_matches_filters(
+    row: FinanceFactRow,
+    *,
+    metric_names: tuple[str, ...],
+    company_ids: tuple[str, ...],
+    period_labels: tuple[str, ...],
+    require_segment: bool,
+) -> bool:
+    if metric_names and row.metric_name not in metric_names:
+        return False
+    if company_ids and row.company_id not in company_ids:
+        return False
+    if period_labels and row.fiscal_period not in period_labels:
+        return False
+    if require_segment and row.segment_name is None:
+        return False
+    return True
+
+
+def _extract_filter_values(statement: exp.Select, column_name: str) -> tuple[str, ...]:
+    normalized_column_name = column_name.lower()
+    for where_clause in statement.find_all(exp.Where):
+        for predicate in where_clause.this.find_all((exp.EQ, exp.In)):
+            if not isinstance(predicate.this, exp.Column):
+                continue
+            if predicate.this.name.lower() != normalized_column_name:
+                continue
+
+            if isinstance(predicate, exp.EQ):
+                return (_literal_to_string(predicate.expression),)
+            return tuple(_literal_to_string(value) for value in predicate.expressions)
+    return ()
+
+
+def _extract_projected_literal(statement: exp.Select, alias: str) -> str:
+    normalized_alias = alias.lower()
+    for projection in statement.expressions:
+        projection_name = projection.alias_or_name
+        if projection_name is None or projection_name.lower() != normalized_alias:
+            continue
+        if isinstance(projection, exp.Alias) and isinstance(projection.this, exp.Literal):
+            literal_value = projection.this.this
+            if isinstance(literal_value, str):
+                return literal_value
+            raise KeyError(f"Unknown fixture SQL statement: {statement.sql(pretty=False)!r}")
+    raise KeyError(f"Unknown fixture SQL statement: {statement.sql(pretty=False)!r}")
+
+
+def _requires_non_null(statement: exp.Select, column_name: str) -> bool:
+    return f"{column_name.lower()} is not null" in statement.sql(pretty=False).lower()
+
+
+def _sort_rows(
+    rows: tuple[FinanceFactRow, ...],
+    statement: exp.Select,
+) -> tuple[FinanceFactRow, ...]:
+    period_labels = _extract_filter_values(statement, "fiscal_period")
+    company_ids = _extract_filter_values(statement, "company_id")
+    period_rank = {label: index for index, label in enumerate(period_labels)}
+    company_rank = {company_id: index for index, company_id in enumerate(company_ids)}
+
+    def sort_key(row: FinanceFactRow) -> tuple[object, ...]:
+        if _is_ranking_query(statement):
+            return (
+                -row.value,
+                period_rank.get(row.fiscal_period, len(period_rank)),
+                company_rank.get(row.company_id, len(company_rank)),
+                "" if row.segment_name is None else row.segment_name,
+            )
+
+        return (
+            period_rank.get(row.fiscal_period, len(period_rank)),
+            company_rank.get(row.company_id, len(company_rank)),
+            "" if row.segment_name is None else row.segment_name,
+        )
+
+    return tuple(sorted(rows, key=sort_key))
+
+
+def _is_ranking_query(statement: exp.Select) -> bool:
+    return "order by value desc" in statement.sql(pretty=False).lower()
+
+
+def _extract_limit(statement: exp.Select) -> int | None:
+    normalized_statement = _normalize_sql(statement.sql(pretty=False))
+    if " limit " not in normalized_statement:
+        return None
+    return int(normalized_statement.rsplit(" limit ", maxsplit=1)[1].split()[0])
+
+
+def _literal_to_string(value: exp.Expression) -> str:
+    if isinstance(value, exp.Literal):
+        literal_value = value.this
+        if isinstance(literal_value, str):
+            return literal_value
+    raise KeyError(f"Unsupported fixture SQL predicate: {value.sql(pretty=False)!r}")
+
+
+def _calculate_rollup_value(
+    metric_definition: ReportedMetricDefinition,
+    rows: list[FinanceFactRow],
+) -> NumericValue:
+    if metric_definition.rollup_operator == "sum":
+        return sum(row.value for row in rows)
+
+    if metric_definition.rollup_operator == "difference":
+        row_lookup = {row.metric_name: row.value for row in rows}
+        positive_metric, negative_metric = metric_definition.rollup_inputs
+        return row_lookup.get(positive_metric, 0) - row_lookup.get(negative_metric, 0)
+
+    raise KeyError(f"Unsupported fixture rollup operator: {metric_definition.rollup_operator!r}")
 
 
 def load_sql_fixture_catalog(path: Path) -> SqlFixtureCatalog:

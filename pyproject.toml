@@ -8,7 +8,9 @@ version = "0.1.0"
 description = "Bootstrap for a financial agentic RAG analyst built on Google ADK."
 readme = "README.md"
 requires-python = ">=3.11,<3.13"
-dependencies = []
+dependencies = [
+    "sqlglot>=26,<27",
+]
 
 [dependency-groups]
 dev = [
