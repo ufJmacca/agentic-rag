@@ -297,9 +297,7 @@ class GroundedResponseGoldenTests(unittest.TestCase):
                     ClaimDraft(
                         section="reported_facts",
                         kind="reported_fact",
-                        text=(
-                            "Management cited richer accelerator mix and pricing discipline."
-                        ),
+                        text=("Management cited richer accelerator mix and pricing discipline."),
                         citation_ids=(citations[0].citation_id,),
                     ),
                     ClaimDraft(
@@ -346,7 +344,9 @@ class GroundedResponseGoldenTests(unittest.TestCase):
                     ClaimDraft(
                         section="calculated_metrics",
                         kind="calculated_metric",
-                        text="Gross margin contracted by 3.4 percentage points quarter over quarter.",
+                        text=(
+                            "Gross margin contracted by 3.4 percentage points quarter over quarter."
+                        ),
                         sql_cell_refs=(mismatch_q2_ref, mismatch_q3_ref),
                     ),
                     ClaimDraft(

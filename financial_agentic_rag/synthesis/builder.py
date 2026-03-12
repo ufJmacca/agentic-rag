@@ -7,8 +7,8 @@ from financial_agentic_rag.retrieval.models import RetrievalCitation
 from financial_agentic_rag.sql.executor import SqlExecutionResult
 
 from .grounding import (
-    build_sql_cell_ref,
     build_claim_id,
+    build_sql_cell_ref,
     collect_citation_ids,
     collect_sql_cell_refs,
     normalize_grounding_refs,
@@ -82,9 +82,7 @@ class ClaimDraft:
         normalized_section = _ensure_non_empty("section", self.section)
         if normalized_section not in SECTION_TITLES:
             allowed_sections = ", ".join(SECTION_ORDER)
-            raise ValueError(
-                f"section must be one of {allowed_sections}; got {self.section!r}."
-            )
+            raise ValueError(f"section must be one of {allowed_sections}; got {self.section!r}.")
         normalized_kind = _ensure_non_empty("kind", self.kind)
         if normalized_kind not in CLAIM_KINDS:
             allowed_kinds = ", ".join(sorted(CLAIM_KINDS))
@@ -127,9 +125,7 @@ def build_grounded_response(
             "interpretation",
             "mismatch",
         }
-        if requires_dual_grounding and (
-            not citation_ids or not sql_cell_refs
-        ):
+        if requires_dual_grounding and (not citation_ids or not sql_cell_refs):
             status = "partial"
             _append_limitation(
                 sections=sections,
@@ -212,7 +208,7 @@ def _build_fallback_grounding(
     valid_sql_cell_refs: frozenset[str],
 ) -> tuple[tuple[str, ...], tuple[str, ...]]:
     fallback_citation_ids = (sorted(valid_citation_ids)[0],) if valid_citation_ids else ()
-    fallback_sql_cell_refs = ()
+    fallback_sql_cell_refs: tuple[str, ...] = ()
     if valid_sql_cell_refs:
         preferred_sql_cell_refs = sorted(
             sql_cell_ref for sql_cell_ref in valid_sql_cell_refs if sql_cell_ref.endswith(":value")
@@ -362,9 +358,7 @@ def _metric_label(
     if sql_result is None:
         return "metric"
     referenced_row_ids = {
-        sql_cell_ref.split(":")[2]
-        for sql_cell_ref in sql_cell_refs
-        if sql_cell_ref.count(":") >= 3
+        sql_cell_ref.split(":")[2] for sql_cell_ref in sql_cell_refs if sql_cell_ref.count(":") >= 3
     }
     for row in sql_result.rows:
         if row.row_id not in referenced_row_ids:
