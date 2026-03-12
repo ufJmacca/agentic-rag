@@ -1,0 +1,461 @@
+{
+  "request": {
+    "include_debug": false,
+    "question": "Show Amazon operating income by segment.",
+    "session_id": "example-sql-only"
+  },
+  "response": {
+    "a2ui": {
+      "components": [
+        {
+          "columns": [
+            {
+              "key": "company_id",
+              "label": "Company Id"
+            },
+            {
+              "key": "company_name",
+              "label": "Company Name"
+            },
+            {
+              "key": "ticker",
+              "label": "Ticker"
+            },
+            {
+              "key": "fiscal_period",
+              "label": "Fiscal Period"
+            },
+            {
+              "key": "statement_basis",
+              "label": "Statement Basis"
+            },
+            {
+              "key": "metric_name",
+              "label": "Metric Name"
+            },
+            {
+              "key": "value",
+              "label": "Value",
+              "unit": "usd_millions"
+            },
+            {
+              "key": "unit",
+              "label": "Unit"
+            },
+            {
+              "key": "scale",
+              "label": "Scale"
+            },
+            {
+              "key": "is_derived",
+              "label": "Is Derived"
+            },
+            {
+              "key": "segment_name",
+              "label": "Segment Name"
+            }
+          ],
+          "component_id": "table:result_03c313532d15",
+          "kind": "table",
+          "rows": [
+            {
+              "cells": {
+                "company_id": "amzn",
+                "company_name": "Amazon.com, Inc.",
+                "fiscal_period": "Q4 FY2025",
+                "is_derived": false,
+                "metric_name": "operating_income",
+                "scale": "millions",
+                "segment_name": "AWS",
+                "statement_basis": "segment_reporting",
+                "ticker": "AMZN",
+                "unit": "usd_millions",
+                "value": 11800
+              },
+              "row_id": "result_03c313532d15_row_001"
+            },
+            {
+              "cells": {
+                "company_id": "amzn",
+                "company_name": "Amazon.com, Inc.",
+                "fiscal_period": "Q3 FY2025",
+                "is_derived": false,
+                "metric_name": "operating_income",
+                "scale": "millions",
+                "segment_name": "AWS",
+                "statement_basis": "segment_reporting",
+                "ticker": "AMZN",
+                "unit": "usd_millions",
+                "value": 11050
+              },
+              "row_id": "result_03c313532d15_row_002"
+            },
+            {
+              "cells": {
+                "company_id": "amzn",
+                "company_name": "Amazon.com, Inc.",
+                "fiscal_period": "Q2 FY2025",
+                "is_derived": false,
+                "metric_name": "operating_income",
+                "scale": "millions",
+                "segment_name": "AWS",
+                "statement_basis": "segment_reporting",
+                "ticker": "AMZN",
+                "unit": "usd_millions",
+                "value": 10400
+              },
+              "row_id": "result_03c313532d15_row_003"
+            },
+            {
+              "cells": {
+                "company_id": "amzn",
+                "company_name": "Amazon.com, Inc.",
+                "fiscal_period": "Q1 FY2025",
+                "is_derived": false,
+                "metric_name": "operating_income",
+                "scale": "millions",
+                "segment_name": "AWS",
+                "statement_basis": "segment_reporting",
+                "ticker": "AMZN",
+                "unit": "usd_millions",
+                "value": 9860
+              },
+              "row_id": "result_03c313532d15_row_004"
+            },
+            {
+              "cells": {
+                "company_id": "amzn",
+                "company_name": "Amazon.com, Inc.",
+                "fiscal_period": "Q4 FY2025",
+                "is_derived": false,
+                "metric_name": "operating_income",
+                "scale": "millions",
+                "segment_name": "International",
+                "statement_basis": "segment_reporting",
+                "ticker": "AMZN",
+                "unit": "usd_millions",
+                "value": 1800
+              },
+              "row_id": "result_03c313532d15_row_005"
+            },
+            {
+              "cells": {
+                "company_id": "amzn",
+                "company_name": "Amazon.com, Inc.",
+                "fiscal_period": "Q3 FY2025",
+                "is_derived": false,
+                "metric_name": "operating_income",
+                "scale": "millions",
+                "segment_name": "International",
+                "statement_basis": "segment_reporting",
+                "ticker": "AMZN",
+                "unit": "usd_millions",
+                "value": 1350
+              },
+              "row_id": "result_03c313532d15_row_006"
+            },
+            {
+              "cells": {
+                "company_id": "amzn",
+                "company_name": "Amazon.com, Inc.",
+                "fiscal_period": "Q2 FY2025",
+                "is_derived": false,
+                "metric_name": "operating_income",
+                "scale": "millions",
+                "segment_name": "International",
+                "statement_basis": "segment_reporting",
+                "ticker": "AMZN",
+                "unit": "usd_millions",
+                "value": 920
+              },
+              "row_id": "result_03c313532d15_row_007"
+            },
+            {
+              "cells": {
+                "company_id": "amzn",
+                "company_name": "Amazon.com, Inc.",
+                "fiscal_period": "Q1 FY2025",
+                "is_derived": false,
+                "metric_name": "operating_income",
+                "scale": "millions",
+                "segment_name": "International",
+                "statement_basis": "segment_reporting",
+                "ticker": "AMZN",
+                "unit": "usd_millions",
+                "value": 760
+              },
+              "row_id": "result_03c313532d15_row_008"
+            },
+            {
+              "cells": {
+                "company_id": "amzn",
+                "company_name": "Amazon.com, Inc.",
+                "fiscal_period": "Q4 FY2025",
+                "is_derived": false,
+                "metric_name": "operating_income",
+                "scale": "millions",
+                "segment_name": "North America",
+                "statement_basis": "segment_reporting",
+                "ticker": "AMZN",
+                "unit": "usd_millions",
+                "value": 6200
+              },
+              "row_id": "result_03c313532d15_row_009"
+            },
+            {
+              "cells": {
+                "company_id": "amzn",
+                "company_name": "Amazon.com, Inc.",
+                "fiscal_period": "Q3 FY2025",
+                "is_derived": false,
+                "metric_name": "operating_income",
+                "scale": "millions",
+                "segment_name": "North America",
+                "statement_basis": "segment_reporting",
+                "ticker": "AMZN",
+                "unit": "usd_millions",
+                "value": 5900
+              },
+              "row_id": "result_03c313532d15_row_010"
+            },
+            {
+              "cells": {
+                "company_id": "amzn",
+                "company_name": "Amazon.com, Inc.",
+                "fiscal_period": "Q2 FY2025",
+                "is_derived": false,
+                "metric_name": "operating_income",
+                "scale": "millions",
+                "segment_name": "North America",
+                "statement_basis": "segment_reporting",
+                "ticker": "AMZN",
+                "unit": "usd_millions",
+                "value": 5400
+              },
+              "row_id": "result_03c313532d15_row_011"
+            },
+            {
+              "cells": {
+                "company_id": "amzn",
+                "company_name": "Amazon.com, Inc.",
+                "fiscal_period": "Q1 FY2025",
+                "is_derived": false,
+                "metric_name": "operating_income",
+                "scale": "millions",
+                "segment_name": "North America",
+                "statement_basis": "segment_reporting",
+                "ticker": "AMZN",
+                "unit": "usd_millions",
+                "value": 4980
+              },
+              "row_id": "result_03c313532d15_row_012"
+            }
+          ],
+          "source": {
+            "query_hash": "03c313532d15fb6d773331d85da52f3f464c816f26e6d16cb4ea7919d1bb26a9",
+            "sql_result_id": "result_03c313532d15"
+          },
+          "title": "Operating Income Results"
+        },
+        {
+          "component_id": "line_chart:result_03c313532d15",
+          "kind": "line_chart",
+          "series": [
+            {
+              "label": "AWS",
+              "points": [
+                {
+                  "label": "Q4 FY2025",
+                  "sql_cell_ref": "sql:result_03c313532d15:result_03c313532d15_row_001:value",
+                  "value": 11800
+                },
+                {
+                  "label": "Q3 FY2025",
+                  "sql_cell_ref": "sql:result_03c313532d15:result_03c313532d15_row_002:value",
+                  "value": 11050
+                },
+                {
+                  "label": "Q2 FY2025",
+                  "sql_cell_ref": "sql:result_03c313532d15:result_03c313532d15_row_003:value",
+                  "value": 10400
+                },
+                {
+                  "label": "Q1 FY2025",
+                  "sql_cell_ref": "sql:result_03c313532d15:result_03c313532d15_row_004:value",
+                  "value": 9860
+                }
+              ],
+              "series_id": "AWS"
+            },
+            {
+              "label": "International",
+              "points": [
+                {
+                  "label": "Q4 FY2025",
+                  "sql_cell_ref": "sql:result_03c313532d15:result_03c313532d15_row_005:value",
+                  "value": 1800
+                },
+                {
+                  "label": "Q3 FY2025",
+                  "sql_cell_ref": "sql:result_03c313532d15:result_03c313532d15_row_006:value",
+                  "value": 1350
+                },
+                {
+                  "label": "Q2 FY2025",
+                  "sql_cell_ref": "sql:result_03c313532d15:result_03c313532d15_row_007:value",
+                  "value": 920
+                },
+                {
+                  "label": "Q1 FY2025",
+                  "sql_cell_ref": "sql:result_03c313532d15:result_03c313532d15_row_008:value",
+                  "value": 760
+                }
+              ],
+              "series_id": "International"
+            },
+            {
+              "label": "North America",
+              "points": [
+                {
+                  "label": "Q4 FY2025",
+                  "sql_cell_ref": "sql:result_03c313532d15:result_03c313532d15_row_009:value",
+                  "value": 6200
+                },
+                {
+                  "label": "Q3 FY2025",
+                  "sql_cell_ref": "sql:result_03c313532d15:result_03c313532d15_row_010:value",
+                  "value": 5900
+                },
+                {
+                  "label": "Q2 FY2025",
+                  "sql_cell_ref": "sql:result_03c313532d15:result_03c313532d15_row_011:value",
+                  "value": 5400
+                },
+                {
+                  "label": "Q1 FY2025",
+                  "sql_cell_ref": "sql:result_03c313532d15:result_03c313532d15_row_012:value",
+                  "value": 4980
+                }
+              ],
+              "series_id": "North America"
+            }
+          ],
+          "source": {
+            "query_hash": "03c313532d15fb6d773331d85da52f3f464c816f26e6d16cb4ea7919d1bb26a9",
+            "sql_result_id": "result_03c313532d15"
+          },
+          "title": "Operating Income Trend",
+          "x_axis": {
+            "key": "fiscal_period",
+            "label": "Fiscal Period"
+          },
+          "y_axis": {
+            "key": "value",
+            "label": "Operating Income",
+            "unit": "usd_millions"
+          }
+        }
+      ],
+      "version": "0.9"
+    },
+    "answer_sections": [
+      {
+        "claims": [
+          {
+            "claim_id": "claim:direct_answer:b5acc9b630a8",
+            "claim_kind": "direct_answer",
+            "grounding_refs": {
+              "citation_ids": [],
+              "sql_cell_refs": [
+                "sql:result_03c313532d15:result_03c313532d15_row_012:value",
+                "sql:result_03c313532d15:result_03c313532d15_row_001:value"
+              ]
+            },
+            "inference": false,
+            "text": "Amazon.com, Inc. returned SQL-backed operating income results grouped by segment_name."
+          }
+        ],
+        "section_id": "direct_answer",
+        "title": "Direct answer"
+      },
+      {
+        "claims": [
+          {
+            "claim_id": "claim:reported_facts:8a15c64aa136",
+            "claim_kind": "reported_fact",
+            "grounding_refs": {
+              "citation_ids": [],
+              "sql_cell_refs": [
+                "sql:result_03c313532d15:result_03c313532d15_row_012:value"
+              ]
+            },
+            "inference": false,
+            "text": "The latest SQL-backed operating income observation was 11800 in Q4 FY2025."
+          }
+        ],
+        "section_id": "reported_facts",
+        "title": "Reported facts"
+      }
+    ],
+    "audit": {
+      "debug_enabled": false,
+      "degradation_flags": {
+        "partial": false,
+        "sql_unavailable": false,
+        "vector_unavailable": false
+      },
+      "grounding_index": {
+        "citation_ids": [],
+        "sql_cell_refs": [
+          "sql:result_03c313532d15:result_03c313532d15_row_012:value",
+          "sql:result_03c313532d15:result_03c313532d15_row_001:value"
+        ],
+        "sql_result_ids": [
+          "result_03c313532d15"
+        ]
+      },
+      "query_hash": "03c313532d15fb6d773331d85da52f3f464c816f26e6d16cb4ea7919d1bb26a9",
+      "resolved_entities": {
+        "companies": [
+          {
+            "company_id": "amzn",
+            "company_name": "Amazon.com, Inc.",
+            "ticker": "AMZN"
+          }
+        ],
+        "period_labels": []
+      },
+      "result_ids": [
+        "result_03c313532d15"
+      ],
+      "retrieved_chunk_ids": [],
+      "route_reason": "route_sql_structured_metric",
+      "selected_metric_definition": {
+        "dimension": "segment_name",
+        "label": "operating income",
+        "metric_name": "operating_income",
+        "source": "reported_metric",
+        "statement_basis": "income_statement",
+        "unit": "usd"
+      },
+      "session": {
+        "backend": "memory",
+        "session_id": "example-sql-only",
+        "turn_count": 1
+      },
+      "timings_ms": {
+        "retrieval": 0.0,
+        "route": 0.0,
+        "sql": 0.0,
+        "synthesis": 0.0,
+        "total": 0.0
+      }
+    },
+    "citations": [],
+    "clarification": null,
+    "message": null,
+    "route": "sql_only",
+    "status": "ok"
+  },
+  "scenario": "sql_only"
+}

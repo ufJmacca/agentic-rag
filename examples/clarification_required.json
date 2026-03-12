@@ -1,0 +1,64 @@
+{
+  "request": {
+    "include_debug": false,
+    "question": "Show gross margin trend and explain the drivers.",
+    "session_id": "example-clarification-required"
+  },
+  "response": {
+    "a2ui": null,
+    "answer_sections": [],
+    "audit": {
+      "debug_enabled": false,
+      "degradation_flags": {
+        "partial": false,
+        "sql_unavailable": false,
+        "vector_unavailable": false
+      },
+      "grounding_index": {
+        "citation_ids": [],
+        "sql_cell_refs": [],
+        "sql_result_ids": []
+      },
+      "query_hash": "a67cd35ed8b4b9e3705c621a0a3e469129c1d4128d9f217182702ac4e693792f",
+      "resolved_entities": {
+        "companies": [],
+        "period_labels": []
+      },
+      "result_ids": [],
+      "retrieved_chunk_ids": [],
+      "route_reason": "company_resolution_missing",
+      "selected_metric_definition": {
+        "dimension": null,
+        "label": null,
+        "metric_name": null,
+        "source": null,
+        "statement_basis": null,
+        "unit": null
+      },
+      "session": {
+        "backend": "memory",
+        "session_id": "example-clarification-required",
+        "turn_count": 1
+      },
+      "timings_ms": {
+        "retrieval": 0.0,
+        "route": 0.0,
+        "sql": 0.0,
+        "synthesis": 0.0,
+        "total": 0.0
+      }
+    },
+    "citations": [],
+    "clarification": {
+      "missing_fields": [
+        "company"
+      ],
+      "options": [],
+      "prompt": "The request needs an explicit company or company_scope."
+    },
+    "message": "The request needs an explicit company or company_scope.",
+    "route": "clarification_required",
+    "status": "clarification_required"
+  },
+  "scenario": "clarification_required"
+}
